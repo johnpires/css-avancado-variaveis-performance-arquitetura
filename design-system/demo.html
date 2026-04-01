@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System - Documentação | DestinoDev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./index.css">
+  <style>
+    /* Estilos específicos da documentação */
+    .ds-page { padding-block: var(--spacing-12); }
+
+    .ds-section {
+      padding-block: var(--spacing-12);
+      border-bottom: 1px solid var(--color-border-default);
+    }
+
+    .ds-section:last-child { border-bottom: none; }
+
+    .ds-section-title {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .ds-section-desc {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-8);
+    }
+
+    .ds-subsection { margin-bottom: var(--spacing-8); }
+
+    .ds-subsection-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--letter-spacing-wider);
+      margin-bottom: var(--spacing-4);
+      padding-bottom: var(--spacing-2);
+      border-bottom: 1px solid var(--color-border-default);
+    }
+
+    .ds-preview {
+      padding: var(--spacing-6);
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Color swatches */
+    .ds-colors { display: flex; flex-wrap: wrap; gap: var(--spacing-3); }
+
+    .ds-swatch {
+      width: 80px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-border-default);
+    }
+
+    .ds-swatch__color { height: 48px; }
+    .ds-swatch__label {
+      padding: var(--spacing-1) var(--spacing-2);
+      font-size: 10px;
+      background: var(--color-surface-default);
+      color: var(--color-text-secondary);
+    }
+
+    /* Spacing preview */
+    .ds-spacing-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .ds-spacing-bar {
+      height: 24px;
+      background: var(--color-brand-primary);
+      border-radius: var(--radius-sm);
+      opacity: 0.7;
+    }
+
+    .ds-spacing-label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      font-family: var(--font-family-mono);
+      min-width: 120px;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+    }
+  </style>
+
+  <script>
+    // Inicializar tema sem flash
+    (function() {
+      const saved = localStorage.getItem('ds-theme');
+      const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (sysDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="page-layout">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold);">
+          🎨 Design System
+        </span>
+        <span class="badge badge--primary">v1.0.0</span>
+      </div>
+      <div class="theme-toggle">
+        <span class="text-sm text-secondary">Tema:</span>
+        <button class="btn btn--secondary btn--sm" onclick="toggleTheme()">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="page-main ds-page">
+    <div class="container">
+
+      <!-- Hero -->
+      <div class="ds-section" style="padding-top: 0;">
+        <h1 class="ds-section-title" style="font-size: var(--font-size-4xl);">
+          Design System
+        </h1>
+        <p class="ds-section-desc" style="font-size: var(--font-size-lg);">
+          Projeto final do curso <strong>CSS Avançado</strong> — um sistema de design completo
+          com tokens, componentes e suporte a tema escuro.
+        </p>
+        <div class="cluster">
+          <a href="https://destinodev.com" class="btn btn--primary">Ver Curso</a>
+          <a href="#tokens" class="btn btn--secondary">Explorar Tokens</a>
+          <a href="#components" class="btn btn--ghost">Componentes</a>
+        </div>
+      </div>
+
+      <!-- Cores -->
+      <section class="ds-section" id="tokens">
+        <h2 class="ds-section-title">Cores</h2>
+        <p class="ds-section-desc">Tokens semânticos que se adaptam automaticamente ao tema ativo.</p>
+
+        <div class="ds-subsection">
+          <h3 class="ds-subsection-title">Marca</h3>
+          <div class="ds-colors">
+            <div class="ds-swatch">
+              <div class="ds-swatch__color" style="background: var(--color-brand-primary)"></div>
+              <div class="ds-swatch__label">brand-primary</div>
+            </div>
+            <div class="ds-swatch">
+              <div class="ds-swatch__color" style="background: var(--color-brand-primary-hover)"></div>
+              <div class="ds-swatch__label">brand-hover</div>
+            </div>
+            <div class="ds-swatch">
+              <div class="ds-swatch__color" style="background: var(--color-brand-primary-light)"></div>
+              <div class="ds-swatch__label">brand-light</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3 class="ds-subsection-title">Superfícies</h3>
+          <div class="ds-colors">
+            <div class="ds-swatch">
+              <div class="ds-swatch__color" style="background: var(--color-surface-default); border-bottom: 1px solid var(--color-border-default)"></div>
+              <div class="ds-swatch__label">surface-default</div>
+            </div>
+            <div class="ds-swatch">
+              <div class="ds-swatch__color" style="background: var(--color-surface-subtle)"></div>
+              <div class="ds-swatch__label">surface-subtle</div>
+            </div>
+            <div class="ds-swatch">
+              <div class="ds-swatch__color" style="background: var(--color-surface-muted)"></div>
+              <div class="ds-swatch__label">surface-muted</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3 class="ds-subsection-title">Status</h3>
+          <div class="ds-colors">
+            <div class="ds-swatch">
+              <div class="ds-swatch__color" style="background: var(--color-status-success)"></div>
+              <div class="ds-swatch__label">success</div>
+            </div>
+            <div class="ds-swatch">
+              <div class="ds-swatch__color" style="background: var(--color-status-error)"></div>
+              <div class="ds-swatch__label">error</div>
+            </div>
+            <div class="ds-swatch">
+              <div class="ds-swatch__color" style="background: var(--color-status-warning)"></div>
+              <div class="ds-swatch__label">warning</div>
+            </div>
+            <div class="ds-swatch">
+              <div class="ds-swatch__color" style="background: var(--color-status-info)"></div>
+              <div class="ds-swatch__label">info</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tipografia -->
+      <section class="ds-section">
+        <h2 class="ds-section-title">Tipografia</h2>
+        <p class="ds-section-desc">Escala tipográfica baseada em proporção modular 1.25.</p>
+
+        <div class="ds-preview stack">
+          <div style="font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); line-height: 1.2;">Heading XL — 2.25rem</div>
+          <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);">Heading LG — 1.875rem</div>
+          <div style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-semibold);">Heading MD — 1.5rem</div>
+          <div style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold);">Heading SM — 1.25rem</div>
+          <div style="font-size: var(--font-size-lg);">Body Large — 1.125rem</div>
+          <div style="font-size: var(--font-size-md);">Body Default — 1rem</div>
+          <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">Body Small — 0.875rem</div>
+          <div style="font-size: var(--font-size-xs); color: var(--color-text-disabled);">Caption — 0.75rem</div>
+          <div style="font-family: var(--font-family-mono); font-size: var(--font-size-sm); background: var(--color-surface-muted); padding: var(--spacing-3); border-radius: var(--radius-md);">Monospace — JetBrains Mono</div>
+        </div>
+      </section>
+
+      <!-- Componentes -->
+      <section class="ds-section" id="components">
+        <h2 class="ds-section-title">Componentes</h2>
+
+        <!-- Buttons -->
+        <div class="ds-subsection">
+          <h3 class="ds-subsection-title">Botões</h3>
+          <div class="ds-preview">
+            <div class="stack">
+              <div class="cluster">
+                <button class="btn btn--primary">Primary</button>
+                <button class="btn btn--secondary">Secondary</button>
+                <button class="btn btn--ghost">Ghost</button>
+                <button class="btn btn--danger">Danger</button>
+                <button class="btn btn--primary" disabled>Disabled</button>
+              </div>
+              <div class="cluster">
+                <button class="btn btn--primary btn--xs">Extra Small</button>
+                <button class="btn btn--primary btn--sm">Small</button>
+                <button class="btn btn--primary">Default</button>
+                <button class="btn btn--primary btn--lg">Large</button>
+                <button class="btn btn--primary btn--xl">Extra Large</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inputs -->
+        <div class="ds-subsection">
+          <h3 class="ds-subsection-title">Inputs</h3>
+          <div class="ds-preview">
+            <div class="grid" style="--grid-columns: 2;">
+              <div class="input-group">
+                <label class="input-label input-label--required">Nome completo</label>
+                <input type="text" class="input" placeholder="João Silva">
+                <span class="input-hint">Digite seu nome como no documento</span>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Email</label>
+                <input type="email" class="input input--error" value="email-invalido">
+                <span class="input-error-msg">⚠ Digite um email válido</span>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Mensagem</label>
+                <textarea class="input" placeholder="Escreva sua mensagem..." rows="3"></textarea>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Nível</label>
+                <select class="input">
+                  <option>Junior</option>
+                  <option>Intermediário</option>
+                  <option selected>Avançado</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div class="ds-subsection">
+          <h3 class="ds-subsection-title">Badges</h3>
+          <div class="ds-preview cluster">
+            <span class="badge badge--default">Default</span>
+            <span class="badge badge--primary">Primary</span>
+            <span class="badge badge--success badge--dot">Ativo</span>
+            <span class="badge badge--warning badge--dot">Pendente</span>
+            <span class="badge badge--error badge--dot">Erro</span>
+            <span class="badge badge--info">Info</span>
+            <span class="badge badge--primary badge--count">42</span>
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="ds-subsection">
+          <h3 class="ds-subsection-title">Cards</h3>
+          <div class="ds-preview">
+            <div class="grid" style="--grid-columns: 3;">
+              <div class="card">
+                <div class="card__header">
+                  <div>
+                    <div class="card__title">Card Padrão</div>
+                    <div class="card__subtitle">Com header e footer</div>
+                  </div>
+                  <span class="badge badge--success">Novo</span>
+                </div>
+                <div class="card__body text-secondary" style="font-size: var(--font-size-sm);">
+                  Conteúdo do card com texto de exemplo mostrando o layout completo.
+                </div>
+                <div class="card__footer">
+                  <button class="btn btn--ghost btn--sm">Cancelar</button>
+                  <button class="btn btn--primary btn--sm">Confirmar</button>
+                </div>
+              </div>
+
+              <div class="card card--elevated">
+                <div class="card__title">Card Elevado</div>
+                <div class="card__subtitle">Sem borda, com sombra</div>
+                <p class="text-secondary" style="font-size: var(--font-size-sm); margin-top: var(--spacing-3);">
+                  Variante com sombra mais pronunciada para destacar o elemento.
+                </p>
+              </div>
+
+              <div class="card card--flat">
+                <div class="card__title">Card Flat</div>
+                <div class="card__subtitle">Background sutil</div>
+                <p class="text-secondary" style="font-size: var(--font-size-sm); margin-top: var(--spacing-3);">
+                  Variante sem sombra, ideal para conteúdo em seções com fundo claro.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Espaçamento -->
+      <section class="ds-section">
+        <h2 class="ds-section-title">Espaçamento</h2>
+        <p class="ds-section-desc">Escala de espaçamento baseada em múltiplos de 4px.</p>
+        <div class="ds-preview">
+          <div class="ds-spacing-row">
+            <div class="ds-spacing-label">--spacing-1 (4px)</div>
+            <div class="ds-spacing-bar" style="width: 4px;"></div>
+          </div>
+          <div class="ds-spacing-row">
+            <div class="ds-spacing-label">--spacing-2 (8px)</div>
+            <div class="ds-spacing-bar" style="width: 8px;"></div>
+          </div>
+          <div class="ds-spacing-row">
+            <div class="ds-spacing-label">--spacing-4 (16px)</div>
+            <div class="ds-spacing-bar" style="width: 16px;"></div>
+          </div>
+          <div class="ds-spacing-row">
+            <div class="ds-spacing-label">--spacing-6 (24px)</div>
+            <div class="ds-spacing-bar" style="width: 24px;"></div>
+          </div>
+          <div class="ds-spacing-row">
+            <div class="ds-spacing-label">--spacing-8 (32px)</div>
+            <div class="ds-spacing-bar" style="width: 32px;"></div>
+          </div>
+          <div class="ds-spacing-row">
+            <div class="ds-spacing-label">--spacing-12 (48px)</div>
+            <div class="ds-spacing-bar" style="width: 48px;"></div>
+          </div>
+          <div class="ds-spacing-row">
+            <div class="ds-spacing-label">--spacing-16 (64px)</div>
+            <div class="ds-spacing-bar" style="width: 64px;"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <div class="container flex items-center justify-between">
+      <p class="text-sm">
+        Design System — Projeto Final do curso CSS Avançado
+      </p>
+      <a href="https://destinodev.com" class="text-sm text-brand">DestinoDev →</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      const current = root.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('ds-theme', next);
+      document.getElementById('theme-icon').textContent = next === 'dark' ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = next === 'dark' ? 'Claro' : 'Escuro';
+    }
+
+    // Sincronizar botão com tema inicial
+    (function() {
+      const theme = document.documentElement.getAttribute('data-theme');
+      if (theme === 'dark') {
+        document.getElementById('theme-icon').textContent = '☀️';
+        document.getElementById('theme-label').textContent = 'Claro';
+      }
+    })();
+  </script>
+</body>
+</html>

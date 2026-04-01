@@ -1,0 +1,114 @@
+/* ==========================================================================
+   SISTEMA DE GRID (12 colunas)
+   ========================================================================== */
+
+:root {
+  --grid-columns: 12;
+  --grid-gutter:    var(--spacing-4);
+  --grid-gutter-md: var(--spacing-6);
+  --grid-gutter-lg: var(--spacing-8);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+
+@media (min-width: 768px)  { .grid { gap: var(--grid-gutter-md); } }
+@media (min-width: 1024px) { .grid { gap: var(--grid-gutter-lg); } }
+
+/* Colunas padrão */
+.col-1  { grid-column: span 1; }
+.col-2  { grid-column: span 2; }
+.col-3  { grid-column: span 3; }
+.col-4  { grid-column: span 4; }
+.col-5  { grid-column: span 5; }
+.col-6  { grid-column: span 6; }
+.col-7  { grid-column: span 7; }
+.col-8  { grid-column: span 8; }
+.col-9  { grid-column: span 9; }
+.col-10 { grid-column: span 10; }
+.col-11 { grid-column: span 11; }
+.col-12 { grid-column: span 12; }
+
+/* Colunas responsivas md (>= 768px) */
+@media (min-width: 768px) {
+  .md\:col-1  { grid-column: span 1; }
+  .md\:col-2  { grid-column: span 2; }
+  .md\:col-3  { grid-column: span 3; }
+  .md\:col-4  { grid-column: span 4; }
+  .md\:col-6  { grid-column: span 6; }
+  .md\:col-8  { grid-column: span 8; }
+  .md\:col-9  { grid-column: span 9; }
+  .md\:col-12 { grid-column: span 12; }
+}
+
+/* Colunas responsivas lg (>= 1024px) */
+@media (min-width: 1024px) {
+  .lg\:col-2  { grid-column: span 2; }
+  .lg\:col-3  { grid-column: span 3; }
+  .lg\:col-4  { grid-column: span 4; }
+  .lg\:col-6  { grid-column: span 6; }
+  .lg\:col-8  { grid-column: span 8; }
+  .lg\:col-9  { grid-column: span 9; }
+  .lg\:col-10 { grid-column: span 10; }
+}
+
+/* ----------------------------------------
+   Padrões de Layout (Layout Primitives)
+---------------------------------------- */
+
+/* Stack: empilha elementos com espaçamento */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack > * + * { margin-top: var(--stack-space, var(--spacing-4)); }
+
+.stack--xs { --stack-space: var(--spacing-1); }
+.stack--sm { --stack-space: var(--spacing-2); }
+.stack--lg { --stack-space: var(--spacing-8); }
+.stack--xl { --stack-space: var(--spacing-12); }
+
+/* Cluster: agrupa elementos com wrap */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cluster-space, var(--spacing-3));
+  align-items: center;
+}
+
+.cluster--sm { --cluster-space: var(--spacing-2); }
+.cluster--lg { --cluster-space: var(--spacing-6); }
+
+/* Sidebar layout */
+.with-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+}
+
+.with-sidebar > :first-child {
+  flex-basis: 250px;
+  flex-grow: 1;
+}
+
+.with-sidebar > :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-width: min(50%, 300px);
+}
+
+/* Cover: centraliza conteúdo na tela */
+.cover {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: var(--spacing-8);
+}
+
+.cover > :first-child  { margin-bottom: auto; }
+.cover > :last-child   { margin-top: auto; }
+.cover > .cover__center { margin-block: auto; }

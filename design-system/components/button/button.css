@@ -1,0 +1,158 @@
+/* ==========================================================================
+   COMPONENTE: BUTTON
+   ========================================================================== */
+
+.btn {
+  /* Base */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+
+  /* Tipografia */
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+
+  /* Layout */
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+
+  /* Interação */
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out),
+              opacity var(--duration-fast) var(--ease-out);
+
+  /* Acessibilidade */
+  &:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+/* ----------------------------------------
+   Variantes de Cor
+---------------------------------------- */
+.btn--primary {
+  background: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-brand-primary);
+
+  &:hover  { background: var(--color-brand-primary-hover); border-color: var(--color-brand-primary-hover); }
+  &:active { background: var(--color-blue-800); }
+}
+
+.btn--secondary {
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-default);
+
+  &:hover  { background: var(--color-surface-subtle); border-color: var(--color-border-strong); }
+  &:active { background: var(--color-surface-muted); }
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-primary);
+  border-color: transparent;
+
+  &:hover  { background: var(--color-surface-muted); }
+  &:active { background: var(--color-gray-200); }
+}
+
+.btn--danger {
+  background: var(--color-status-error);
+  color: white;
+  border-color: var(--color-status-error);
+
+  &:hover  { background: var(--color-red-700); }
+  &:active { background: var(--color-red-800, #991b1b); }
+}
+
+.btn--link {
+  background: transparent;
+  color: var(--color-text-brand);
+  border-color: transparent;
+  padding-inline: var(--spacing-1);
+
+  &:hover  { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* ----------------------------------------
+   Variantes de Tamanho
+---------------------------------------- */
+.btn--xs {
+  font-size: var(--font-size-xs);
+  padding: 2px var(--spacing-2);
+  gap: var(--spacing-1);
+}
+
+.btn--sm {
+  font-size: var(--font-size-xs);
+  padding: var(--spacing-1) var(--spacing-3);
+}
+
+.btn--lg {
+  font-size: var(--font-size-md);
+  padding: var(--spacing-3) var(--spacing-6);
+}
+
+.btn--xl {
+  font-size: var(--font-size-lg);
+  padding: var(--spacing-4) var(--spacing-8);
+}
+
+/* Full width */
+.btn--full { width: 100%; }
+
+/* Icon only */
+.btn--icon {
+  padding: var(--spacing-2);
+  border-radius: var(--radius-md);
+}
+
+/* ----------------------------------------
+   Estado de Loading
+---------------------------------------- */
+.btn--loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin var(--duration-slow) linear infinite;
+    color: white;
+  }
+}
+
+.btn--primary.btn--loading::after,
+.btn--danger.btn--loading::after {
+  color: white;
+}
+
+.btn--secondary.btn--loading::after,
+.btn--ghost.btn--loading::after {
+  color: var(--color-text-primary);
+}

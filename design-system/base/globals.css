@@ -1,0 +1,95 @@
+/* ==========================================================================
+   ESTILOS GLOBAIS
+   ========================================================================== */
+
+/* Transição suave para troca de temas */
+body {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Links */
+a:not([class]) {
+  color: var(--color-text-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 150ms ease;
+
+  &:hover { opacity: 0.8; }
+}
+
+/* Headings padrão */
+h1 { font-size: var(--font-size-4xl); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+h4 { font-size: var(--font-size-xl); }
+h5 { font-size: var(--font-size-lg); }
+h6 { font-size: var(--font-size-md); }
+
+/* Código inline */
+code {
+  font-family: var(--font-family-mono);
+  font-size: 0.9em;
+  background: var(--color-surface-muted);
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius-sm);
+  color: var(--color-brand-primary);
+}
+
+/* Focus global */
+:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Scrollbar estilizada (Webkit) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+
+  &:hover { background: var(--color-text-disabled); }
+}
+
+/* Seleção de texto */
+::selection {
+  background: var(--color-brand-primary-light);
+  color: var(--color-text-primary);
+}
+
+/* Page Layout */
+.page-layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+}
+
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-surface-default);
+  border-bottom: 1px solid var(--color-border-default);
+  padding-block: var(--spacing-4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.page-main {
+  padding-block: var(--spacing-8);
+}
+
+.page-footer {
+  border-top: 1px solid var(--color-border-default);
+  padding-block: var(--spacing-6);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
+}

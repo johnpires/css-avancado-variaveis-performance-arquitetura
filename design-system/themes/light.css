@@ -1,0 +1,43 @@
+/* ==========================================================================
+   TEMA CLARO - Tokens Semânticos
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Cores de Marca */
+  --color-brand-primary:       var(--color-blue-600);
+  --color-brand-primary-hover: var(--color-blue-700);
+  --color-brand-primary-light: var(--color-blue-50);
+
+  /* Cores de Superfície */
+  --color-surface-default: #ffffff;
+  --color-surface-subtle:  var(--color-gray-50);
+  --color-surface-muted:   var(--color-gray-100);
+  --color-surface-overlay: rgba(0, 0, 0, 0.5);
+
+  /* Cores de Texto */
+  --color-text-primary:   var(--color-gray-900);
+  --color-text-secondary: var(--color-gray-600);
+  --color-text-disabled:  var(--color-gray-400);
+  --color-text-inverse:   #ffffff;
+  --color-text-brand:     var(--color-brand-primary);
+
+  /* Cores de Borda */
+  --color-border-default: var(--color-gray-200);
+  --color-border-strong:  var(--color-gray-400);
+  --color-border-brand:   var(--color-brand-primary);
+
+  /* Status */
+  --color-status-success: var(--color-green-600);
+  --color-status-error:   var(--color-red-600);
+  --color-status-warning: var(--color-yellow-600);
+  --color-status-info:    var(--color-blue-600);
+
+  /* Status Backgrounds */
+  --color-status-success-bg: var(--color-green-100);
+  --color-status-error-bg:   var(--color-red-100);
+  --color-status-warning-bg: var(--color-yellow-100);
+  --color-status-info-bg:    var(--color-blue-100);
+}

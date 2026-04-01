@@ -1,0 +1,90 @@
+/* ==========================================================================
+   COMPONENTE: BADGE
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: 2px var(--spacing-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  line-height: var(--line-height-tight);
+}
+
+/* Variantes */
+.badge--default {
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-default);
+}
+
+.badge--primary {
+  background: var(--color-brand-primary-light);
+  color: var(--color-brand-primary);
+}
+
+.badge--success {
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success);
+}
+
+.badge--warning {
+  background: var(--color-status-warning-bg);
+  color: var(--color-status-warning);
+}
+
+.badge--error {
+  background: var(--color-status-error-bg);
+  color: var(--color-status-error);
+}
+
+.badge--info {
+  background: var(--color-status-info-bg, var(--color-blue-100));
+  color: var(--color-status-info);
+}
+
+/* Tamanhos */
+.badge--sm {
+  font-size: 10px;
+  padding: 1px var(--spacing-1);
+}
+
+.badge--lg {
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-1) var(--spacing-3);
+}
+
+/* Com indicador de status (dot) */
+.badge--dot::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Badge com animação pulsante (para notificações) */
+.badge--pulse::before {
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+
+/* Badge contador (ex: notificações) */
+.badge--count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--spacing-1);
+  justify-content: center;
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+}

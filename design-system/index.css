@@ -1,0 +1,34 @@
+/* ==========================================================================
+   DESIGN SYSTEM - Ponto de Entrada
+   CSS Avançado: Variáveis, Performance e Arquitetura
+   destinodev.com
+   ========================================================================== */
+
+/* 1. Tokens - Valores primitivos */
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/borders.css';
+@import './tokens/shadows.css';
+@import './tokens/animations.css';
+
+/* 2. Temas - Tokens semânticos */
+@import './themes/light.css';
+@import './themes/dark.css';
+
+/* 3. Base - Reset e globais */
+@import './base/reset.css';
+@import './base/globals.css';
+
+/* 4. Layouts - Grid e container */
+@import './layouts/container.css';
+@import './layouts/grid.css';
+
+/* 5. Componentes - UI */
+@import './components/button/button.css';
+@import './components/input/input.css';
+@import './components/badge/badge.css';
+@import './components/card/card.css';
+
+/* 6. Utilitários - Helpers e skeletons */
+@import './utilities/helpers.css';
